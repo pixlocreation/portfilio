@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixlo Creation | Design & Development Portfolio</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+<style>
+    /* --- 1. MODERN COLOR PALETTE & VARIABLES --- */
+    :root {
+        /* Professional Dark Navy Theme */
+        --bg-body: #0b0e14; 
+        --bg-card: #151a23;
+        --bg-card-hover: #1e2532;
+        
+        /* Text Colors */
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        --text-dark: #1e293b;
+
+        /* Accent: Royal Blue */
+        --primary: #3b82f6; 
+        --primary-hover: #2563eb;
+        
+        /* Accent: Creative Teal */
+        --accent: #2dd4bf;
+        
+        /* Glass & Borders */
+        --glass-border: rgba(255, 255, 255, 0.08);
+        --glass-bg: rgba(15, 23, 42, 0.6);
+        --backdrop: blur(16px);
+
+        /* Layout */
+        --container-width: 1200px;
+        --radius-md: 12px;
+        --radius-lg: 24px;
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* --- 2. GLOBAL RESET & TYPOGRAPHY --- */
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; cursor: none; }
+
+    body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: var(--bg-body);
+        color: var(--text-main);
+        overflow-x: hidden;
+        line-height: 1.7;
+    }
+
+    h1, h2, h3, h4, h5, h6 { font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+    
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; border-radius: var(--radius-md); }
+
+    /* --- 3. UTILITIES --- */
+    .container {
+        max-width: var(--container-width);
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    .section-padding { padding: 120px 0; }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background: var(--primary);
+        width: 0%;
+        z-index: 9999;
+        transition: width 0.1s linear;
+    }
+
+    /* Custom Cursor */
+    .cursor-dot, .cursor-outline {
+        position: fixed;
+        top: 0;
+        left: 0;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        z-index: 9999;
+        pointer-events: none;
+    }
+
+    .cursor-dot {
+        width: 8px;
+        height: 8px;
+        background-color: var(--primary);
+    }
+
+    .cursor-outline {
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(59, 130, 246, 0.5);
+        transition: width 0.2s, height 0.2s, background-color 0.2s;
+    }
+    
+    body.hovering .cursor-outline {
+        width: 60px;
+        height: 60px;
+        background-color: rgba(59, 130, 246, 0.1);
+        border-color: transparent;
+    }
+
+    /* --- 4. COMPONENT STYLES --- */
+    
+    /* Buttons */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 28px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: var(--transition);
+    }
+
+    .btn-primary {
+        background: var(--primary);
+        color: white;
+        border: 1px solid transparent;
+    }
+
+    .btn-primary:hover {
+        background: var(--primary-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn-outline {
+        background: transparent;
+        border: 1px solid var(--glass-border);
+        color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+        border-color: var(--text-main);
+        background: rgba(255,255,255,0.05);
+    }
+
+    /* Section Header */
+    .section-header { text-align: center; margin-bottom: 60px; max-width: 700px; margin-left: auto; margin-right: auto; }
+    .eyebrow { 
+        color: var(--accent); 
+        font-weight: 600; 
+        text-transform: uppercase; 
+        letter-spacing: 0.1em; 
+        font-size: 0.85rem; 
+        margin-bottom: 16px; 
+        display: block; 
+    }
+    .section-title { font-size: 2.5rem; color: var(--text-main); margin-bottom: 20px; }
+
+    /* --- 5. NAVIGATION --- */
+    .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        height: 80px;
+        z-index: 1000;
+        transition: var(--transition);
+        border-bottom: 1px solid transparent;
+    }
+
+    .navbar.scrolled {
+        background: rgba(11, 14, 20, 0.85);
+        backdrop-filter: var(--backdrop);
+        border-bottom: 1px solid var(--glass-border);
+    }
+
+    .nav-container {
+        height: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo { font-size: 1.5rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 10px; }
+    .logo span { color: var(--primary); }
+
+    .nav-links { display: flex; gap: 40px; }
+    .nav-link { color: var(--text-muted); font-weight: 500; transition: var(--transition); position: relative; font-size: 0.95rem; }
+    .nav-link:hover, .nav-link.active { color: var(--text-main); }
+    .nav-link::after {
+        content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+        background: var(--primary); transition: var(--transition);
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    .hamburger { display: none; font-size: 1.5rem; color: var(--text-main); }
+
+    /* --- 6. HERO SECTION --- */
+    .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding-top: 80px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Abstract Glow Background */
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: -20%;
+        right: -10%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+        filter: blur(80px);
+        z-index: -1;
+    }
+
+    .hero-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 60px;
+        align-items: center;
+    }
+
+    .hero-content h1 {
+        font-size: 4rem;
+        line-height: 1.1;
+        margin-bottom: 24px;
+    }
+    
+    .gradient-text {
+        background: linear-gradient(135deg, var(--text-main) 30%, var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 40px; max-width: 500px; }
+
+    /* Stats Bar */
+    .stats-bar {
+        display: flex;
+        gap: 40px;
+        padding-top: 40px;
+        border-top: 1px solid var(--glass-border);
+    }
+    .stat-item h4 { font-size: 2.5rem; color: var(--text-main); line-height: 1; margin-bottom: 5px; }
+    .stat-item p { font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+    .hero-visual { position: relative; }
+    .hero-img {
+        border-radius: var(--radius-lg);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        border: 1px solid var(--glass-border);
+    }
+
+    .floating-badge {
+        position: absolute;
+        background: rgba(21, 26, 35, 0.9);
+        backdrop-filter: blur(10px);
+        padding: 15px 20px;
+        border-radius: 12px;
+        border: 1px solid var(--glass-border);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    .badge-1 { bottom: 40px; left: -30px; }
+    .badge-icon { 
+        width: 40px; height: 40px; background: var(--accent); 
+        border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--bg-body);
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+    }
+
+    /* --- 7. ABOUT ME SECTION --- */
+    .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+    }
+
+    .about-img { border-radius: var(--radius-lg); filter: grayscale(20%); transition: var(--transition); }
+    .about-img:hover { filter: grayscale(0%); }
+
+    .about-text h3 { font-size: 2rem; margin-bottom: 20px; }
+    .about-text p { color: var(--text-muted); margin-bottom: 20px; }
+    
+    .skills-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 30px;
+    }
+    
+    .skill-tag {
+        background: rgba(45, 212, 191, 0.1);
+        color: var(--accent);
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    /* --- 8. LOGO MARQUEE --- */
+    .marquee-section { padding: 40px 0; background: var(--bg-card); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); overflow: hidden; }
+    .marquee-track { display: flex; gap: 60px; animation: scroll 30s linear infinite; width: max-content; }
+    .marquee-logo { font-size: 1.5rem; font-weight: 700; color: #334155; display: flex; align-items: center; gap: 10px; }
+    @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* --- 9. SERVICES (UPDATED) --- */
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+    }
+
+    .service-card {
+        background: var(--bg-card);
+        padding: 40px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--glass-border);
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .service-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(45, 212, 191, 0.3);
+        background: var(--bg-card-hover);
+    }
+
+    .service-icon {
+        font-size: 2rem;
+        color: var(--primary);
+        margin-bottom: 24px;
+        background: rgba(59, 130, 246, 0.1);
+        width: 60px; height: 60px;
+        display: flex; align-items: center; justify-content: center;
+        border-radius: 12px;
+    }
+
+    .service-card h3 { margin-bottom: 12px; font-size: 1.25rem; }
+    .service-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* --- 10. PORTFOLIO --- */
+    .portfolio-filter {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        font-family: inherit;
+        font-size: 0.95rem;
+        padding: 8px 20px;
+        border-radius: 8px;
+        transition: var(--transition);
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+        background: rgba(255,255,255,0.1);
+        color: var(--text-main);
+    }
+
+    .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+    }
+
+    .portfolio-item {
+        position: relative;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        aspect-ratio: 4/3;
+    }
+
+    .portfolio-item img {
+        width: 100%; height: 100%; object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+
+    .portfolio-overlay {
+        position: absolute; inset: 0;
+        background: linear-gradient(to top, rgba(11,14,20,0.95), rgba(11,14,20,0.2));
+        display: flex; flex-direction: column; justify-content: flex-end;
+        padding: 30px;
+        opacity: 0;
+        transition: var(--transition);
+        transform: translateY(20px);
+    }
+
+    .portfolio-item:hover img { transform: scale(1.05); }
+    .portfolio-item:hover .portfolio-overlay { opacity: 1; transform: translateY(0); }
+    
+    .portfolio-cat { color: var(--accent); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+    .portfolio-title { font-size: 1.5rem; color: white; }
+
+    /* --- 11. BLOG SECTION --- */
+    .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+    }
+
+    .blog-card {
+        background: var(--bg-card);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--glass-border);
+        overflow: hidden;
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .blog-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+
+    .blog-img { width: 100%; height: 220px; object-fit: cover; }
+
+    .blog-content { padding: 25px; flex: 1; display: flex; flex-direction: column; }
+    
+    .blog-date { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 10px; }
+    
+    .blog-title { font-size: 1.25rem; margin-bottom: 10px; line-height: 1.4; color: var(--text-main); }
+    
+    .blog-excerpt { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; flex: 1; }
+    
+    .read-link { color: var(--primary); font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 5px; }
+    .read-link:hover { gap: 10px; }
+
+    /* --- 12. CONTACT & FOOTER --- */
+    .contact-wrapper {
+        display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px;
+        background: var(--bg-card); padding: 60px; border-radius: var(--radius-lg); border: 1px solid var(--glass-border);
+    }
+
+    .contact-item { display: flex; align-items: center; gap: 20px; margin-bottom: 30px; }
+    .contact-icon-box {
+        width: 50px; height: 50px; background: rgba(255,255,255,0.05); 
+        border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.2rem;
+    }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    
+    .form-control {
+        width: 100%; padding: 16px; background: var(--bg-body); border: 1px solid var(--glass-border);
+        border-radius: 8px; color: var(--text-main); font-family: inherit; transition: var(--transition);
+    }
+    
+    .form-control:focus { outline: none; border-color: var(--primary); }
+    
+    textarea.form-control { grid-column: span 2; min-height: 150px; resize: none; }
+
+    /* Footer */
+    footer {
+        background: #05070a; border-top: 1px solid var(--glass-border); padding: 80px 0 30px; margin-top: 100px;
+    }
+    
+    .footer-grid {
+        display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 60px;
+    }
+    
+    .footer-col h4 { color: var(--text-main); margin-bottom: 24px; font-size: 1.1rem; }
+    .footer-links li { margin-bottom: 12px; }
+    .footer-links a { color: var(--text-muted); transition: var(--transition); }
+    .footer-links a:hover { color: var(--accent); padding-left: 5px; }
+
+    .footer-bottom {
+        padding-top: 30px; border-top: 1px solid var(--glass-border);
+        display: flex; justify-content: space-between; color: var(--text-muted); font-size: 0.9rem;
+    }
+
+    /* Back to top */
+    #backToTop {
+        position: fixed; bottom: 30px; right: 30px;
+        background: var(--primary); color: white; width: 50px; height: 50px;
+        border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        opacity: 0; pointer-events: none; transition: var(--transition); z-index: 900;
+    }
+    #backToTop.show { opacity: 1; pointer-events: all; }
+
+    /* Blog Modal */
+    .modal-overlay {
+        position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
+        z-index: 2000; display: flex; align-items: center; justify-content: center;
+        opacity: 0; pointer-events: none; transition: var(--transition); padding: 20px;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+    .modal-content {
+        background: var(--bg-card); width: 100%; max-width: 700px;
+        border-radius: var(--radius-lg); border: 1px solid var(--glass-border);
+        padding: 40px; position: relative; transform: scale(0.9); transition: var(--transition);
+        max-height: 90vh; overflow-y: auto;
+    }
+    .modal-overlay.open .modal-content { transform: scale(1); }
+    .close-modal {
+        position: absolute; top: 20px; right: 20px; background: transparent;
+        border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer;
+    }
+    .close-modal:hover { color: var(--primary); }
+    .modal-body h2 { margin-bottom: 1rem; font-size: 2rem; }
+    .modal-date { color: var(--text-muted); margin-bottom: 2rem; display: block; }
+    .modal-body p { margin-bottom: 1rem; color: #ccc; }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 992px) {
+        .hero-grid, .about-grid { grid-template-columns: 1fr; text-align: center; }
+        .hero-desc { margin: 0 auto 40px; }
+        .hero-btns { justify-content: center; }
+        .stats-bar { justify-content: center; }
+        .footer-grid { grid-template-columns: 1fr 1fr; }
+        .contact-wrapper { grid-template-columns: 1fr; }
+        .skills-list { justify-content: center; }
+    }
+
+    @media (max-width: 768px) {
+        .nav-links {
+            position: fixed; top: 0; right: -100%; width: 80%; height: 100vh;
+            background: var(--bg-card); flex-direction: column; justify-content: center;
+            transition: 0.4s; z-index: 999; border-left: 1px solid var(--glass-border);
+        }
+        .nav-links.active { right: 0; }
+        .hamburger { display: block; z-index: 1000; }
+        .hero-content h1 { font-size: 3rem; }
+        .form-grid { grid-template-columns: 1fr; }
+        textarea.form-control { grid-column: span 1; }
+        .footer-grid { grid-template-columns: 1fr; }
+        .footer-bottom { flex-direction: column; text-align: center; gap: 15px; }
+        .cursor-dot, .cursor-outline { display: none; }
+        * { cursor: auto; }
+    }
+</style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="progressBar"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Pixlo<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="#blog" class="nav-link">Blog</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="eyebrow">Professional Designer & Developer</span>
+                <h1>Crafting Digital <br><span class="gradient-text">Masterpieces</span>.</h1>
+                <p class="hero-desc">Specializing in high-end branding, web development, and interactive design. I turn complex concepts into stunning visual realities.</p>
+                <div class="hero-btns">
+                    <a href="#portfolio" class="btn btn-primary">View Work</a>
+                    <a href="#contact" class="btn btn-outline">Contact Me</a>
+                </div>
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <h4 data-target="5">0</h4>
+                        <p>Years Exp.</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4 data-target="120">0</h4>
+                        <p>Projects</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4 data-target="85">0</h4>
+                        <p>Clients</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="https://picsum.photos/seed/graphic1/600/700" alt="Graphic Designer" class="hero-img">
+                <div class="floating-badge badge-1">
+                    <div class="badge-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <div>
+                        <span style="display:block; font-weight:700; font-size:1.1rem; color:white;">Available</span>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">For New Projects</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="about-grid">
+                <img src="https://picsum.photos/seed/designerWorking/600/600" alt="Working" class="about-img">
+                <div class="about-text">
+                    <span class="eyebrow">About Me</span>
+                    <h3>Passionate about <span style="color:var(--primary);">Visual Storytelling</span>.</h3>
+                    <p>Hello! I'm a professional Creative Developer with a deep love for colors, typography, and clean code. I believe that good design is not just about making things look good—it's about solving problems and communicating a message effectively.</p>
+                    <p>With over 5 years of experience in the creative industry, I have helped startups and established brands alike define their visual identity. My workflow combines traditional artistic principles with modern digital tools to deliver unique results.</p>
+                    
+                    <div class="skills-list">
+                        <span class="skill-tag">Adobe Photoshop</span>
+                        <span class="skill-tag">Illustrator</span>
+                        <span class="skill-tag">HTML/CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">UI/UX</span>
+                    </div>
+
+                    <a href="#" class="btn btn-primary" onclick="alert('Downloading CV...')"><i class="fa-solid fa-download"></i> Download CV</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By Marquee -->
+    <div class="marquee-section">
+        <div class="marquee-track">
+            <div class="marquee-logo"><i class="fa-brands fa-adobe"></i> ADOBE</div>
+            <div class="marquee-logo"><i class="fa-brands fa-pinterest"></i> PINTEREST</div>
+            <div class="marquee-logo"><i class="fa-brands fa-behance"></i> BEHANCE</div>
+            <div class="marquee-logo"><i class="fa-brands fa-dribbble"></i> DRIBBBLE</div>
+            <div class="marquee-logo"><i class="fa-brands fa-envira"></i> ENVATO</div>
+            <div class="marquee-logo"><i class="fa-brands fa-figma"></i> FIGMA</div>
+            <!-- Duplicate for seamless loop -->
+            <div class="marquee-logo"><i class="fa-brands fa-adobe"></i> ADOBE</div>
+            <div class="marquee-logo"><i class="fa-brands fa-pinterest"></i> PINTEREST</div>
+            <div class="marquee-logo"><i class="fa-brands fa-behance"></i> BEHANCE</div>
+            <div class="marquee-logo"><i class="fa-brands fa-dribbble"></i> DRIBBBLE</div>
+            <div class="marquee-logo"><i class="fa-brands fa-envira"></i> ENVATO</div>
+            <div class="marquee-logo"><i class="fa-brands fa-figma"></i> FIGMA</div>
+        </div>
+    </div>
+
+    <!-- Services -->
+    <section id="services" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow">My Expertise</span>
+                <h2 class="section-title">Design & Development</h2>
+                <p style="color:var(--text-muted);">A complete range of creative services from print to pixel-perfect code.</p>
+            </div>
+            <div class="services-grid">
+                <!-- Existing Services -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-pen-nib"></i></div>
+                    <h3>Brand Identity</h3>
+                    <p>Creating memorable logos, brand guidelines, and visual identity systems that define who you are.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-image"></i></div>
+                    <h3>Photo Editing</h3>
+                    <p>High-end retouching, color grading, and compositing for advertising and editorial purposes.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-print"></i></div>
+                    <h3>Print Design</h3>
+                    <p>Brochures, business cards, posters, and packaging designed with precise CMYK specifications.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-shapes"></i></div>
+                    <h3>Social Media</h3>
+                    <p>Eye-catching Instagram posts, stories, and banner ads that drive engagement.</p>
+                </div>
+
+                <!-- NEW SERVICES ADDED HERE -->
+                
+                <!-- 1. Web Design -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3>Web Design</h3>
+                    <p>Designing responsive, user-friendly website layouts that look stunning on all devices and browsers.</p>
+                </div>
+
+                <!-- 2. Web Development -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-code"></i></div>
+                    <h3>Web Development</h3>
+                    <p>Building fast, secure, and functional websites using HTML5, CSS3, JavaScript, and modern frameworks.</p>
+                </div>
+
+                <!-- 3. UI/UX Design -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+                    <h3>UI/UX Design</h3>
+                    <p>Crafting intuitive user interfaces and experiences through wireframing, prototyping, and user testing.</p>
+                </div>
+
+                <!-- 4. Motion Graphics -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-clapperboard"></i></div>
+                    <h3>Motion Graphics</h3>
+                    <p>Adding life to static content with smooth animations, logo reveals, and video post-production.</p>
+                </div>
+
+                <!-- 5. SEO Optimization -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                    <h3>SEO Optimization</h3>
+                    <p>Improving website structure and content to rank higher in search engines and reach more customers.</p>
+                </div>
+
+                <!-- 6. Email Marketing -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+                    <h3>Email Marketing</h3>
+                    <p>Designing custom HTML email templates and newsletters that maintain brand consistency.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="section-padding" style="background: rgba(255,255,255,0.02);">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow">Portfolio</span>
+                <h2 class="section-title">Selected Works</h2>
+            </div>
+            
+            <div class="portfolio-filter">
+                <button class="filter-btn active" data-filter="all">All Work</button>
+                <button class="filter-btn" data-filter="branding">Branding</button>
+                <button class="filter-btn" data-filter="packaging">Packaging</button>
+                <button class="filter-btn" data-filter="print">Print</button>
+            </div>
+
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-category="branding">
+                    <img src="https://picsum.photos/seed/p1/600/450" alt="Project">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Branding</span>
+                        <h3 class="portfolio-title">Lumina Coffee Identity</h3>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="packaging">
+                    <img src="https://picsum.photos/seed/p2/600/450" alt="Project">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Packaging</span>
+                        <h3 class="portfolio-title">Organic Juice Box</h3>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="print">
+                    <img src="https://picsum.photos/seed/p3/600/450" alt="Project">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Print</span>
+                        <h3 class="portfolio-title">Annual Report Design</h3>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="branding">
+                    <img src="https://picsum.photos/seed/p4/600/450" alt="Project">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Branding</span>
+                        <h3 class="portfolio-title">Tech Startup Logo</h3>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="packaging">
+                    <img src="https://picsum.photos/seed/p5/600/450" alt="Project">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Packaging</span>
+                        <h3 class="portfolio-title">Cosmetics Line</h3>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="print">
+                    <img src="https://picsum.photos/seed/p6/600/450" alt="Project">
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Print</span>
+                        <h3 class="portfolio-title">Music Festival Poster</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Page Section -->
+    <section id="blog" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow">Design Journal</span>
+                <h2 class="section-title">Latest Articles</h2>
+                <p style="color:var(--text-muted);">Thoughts on design trends, tools, and inspiration.</p>
+            </div>
+
+            <div class="blog-grid">
+                <!-- Article 1 -->
+                <article class="blog-card">
+                    <img src="https://picsum.photos/seed/art1/600/400" alt="Blog" class="blog-img">
+                    <div class="blog-content">
+                        <span class="blog-date">Oct 15, 2023</span>
+                        <h3 class="blog-title">The Return of Serif Fonts</h3>
+                        <p class="blog-excerpt">Why classic serif typography is making a massive comeback in modern branding.</p>
+                        <a href="#" class="read-link" onclick="openBlog(0)">Read Article <i class="fa-solid fa-arrow-right-long"></i></a>
+                    </div>
+                </article>
+                <!-- Article 2 -->
+                <article class="blog-card">
+                    <img src="https://picsum.photos/seed/art2/600/400" alt="Blog" class="blog-img">
+                    <div class="blog-content">
+                        <span class="blog-date">Nov 02, 2023</span>
+                        <h3 class="blog-title">Mastering Print Colors</h3>
+                        <p class="blog-excerpt">Understanding the difference between RGB, CMYK, and Pantone for perfect prints.</p>
+                        <a href="#" class="read-link" onclick="openBlog(1)">Read Article <i class="fa-solid fa-arrow-right-long"></i></a>
+                    </div>
+                </article>
+                <!-- Article 3 -->
+                <article class="blog-card">
+                    <img src="https://picsum.photos/seed/art3/600/400" alt="Blog" class="blog-img">
+                    <div class="blog-content">
+                        <span class="blog-date">Dec 10, 2023</span>
+                        <h3 class="blog-title">Minimalism in Packaging</h3>
+                        <p class="blog-excerpt">How less packaging and more clean design can actually sell more products.</p>
+                        <a href="#" class="read-link" onclick="openBlog(2)">Read Article <i class="fa-solid fa-arrow-right-long"></i></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow">Get In Touch</span>
+                <h2 class="section-title">Let's Create Together</h2>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3 style="margin-bottom:30px; font-size:1.8rem;">Have a design project?</h3>
+                    <p style="color:var(--text-muted); margin-bottom:40px;">I'm currently open for freelance branding, web development, and print projects. Reach out so we can discuss your vision.</p>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon-box"><i class="fa-solid fa-envelope"></i></div>
+                        <div>
+                            <h4 style="color:white; margin-bottom:5px;">Email</h4>
+                            <span style="color:var(--text-muted);">hello@pixlocreation.com</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon-box"><i class="fa-solid fa-phone"></i></div>
+                        <div>
+                            <h4 style="color:white; margin-bottom:5px;">Phone</h4>
+                            <span style="color:var(--text-muted);">+1 (555) 000-8888</span>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="contactForm">
+                    <div class="form-grid">
+                        <input type="text" class="form-control" placeholder="Your Name" required>
+                        <input type="email" class="form-control" placeholder="Your Email" required>
+                        <input type="text" class="form-control" placeholder="Project Type" required style="grid-column: span 2;">
+                        <textarea class="form-control" placeholder="Project Details" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="margin-top:24px;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo" style="margin-bottom:20px;">Pixlo<span>.</span></a>
+                    <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.6;">
+                        Professional graphic design and web development services focused on delivering high-quality visual assets for brands worldwide.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Me</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Brand Identity</a></li>
+                        <li><a href="#">Web Design</a></li>
+                        <li><a href="#">Web Development</a></li>
+                        <li><a href="#">Print Design</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Behance</a></li>
+                        <li><a href="#">Dribbble</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Pixlo Creation. All rights reserved.</p>
+                <p>Designed by <strong>Pixlo</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <a href="#" id="backToTop"><i class="fa-solid fa-arrow-up"></i></a>
+
+    <!-- Blog Modal -->
+    <div class="modal-overlay" id="blogModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeBlog()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body" id="modalBody">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // --- 1. CUSTOM CURSOR LOGIC ---
+        const cursorDot = document.querySelector('[data-cursor-dot]');
+        const cursorOutline = document.querySelector('[data-cursor-outline]');
+        const interactiveElements = document.querySelectorAll('a, button, input, textarea, .portfolio-item, .filter-btn');
+
+        window.addEventListener("mousemove", function (e) {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+            el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+        });
+
+        // --- 2. NAVIGATION SCROLL EFFECT ---
+        const navbar = document.getElementById('navbar');
+        const progressBar = document.getElementById('progressBar');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + "%";
+
+            if(window.scrollY > 500) backToTop.classList.add('show');
+            else backToTop.classList.remove('show');
+        });
+
+        // --- 3. MOBILE MENU ---
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const links = document.querySelectorAll('.nav-link');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.querySelector('i').classList.toggle('fa-bars');
+            hamburger.querySelector('i').classList.toggle('fa-xmark');
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.querySelector('i').classList.add('fa-bars');
+                hamburger.querySelector('i').classList.remove('fa-xmark');
+            });
+        });
+
+        // --- 4. STATS COUNTER ANIMATION ---
+        const stats = document.querySelectorAll('.stat-item h4');
+        let hasAnimatedStats = false;
+
+        const animateStats = () => {
+            stats.forEach(stat => {
+                const target = +stat.getAttribute('data-target');
+                const speed = 200; 
+                
+                const updateCount = () => {
+                    const count = +stat.innerText;
+                    const inc = target / speed;
+                    
+                    if(count < target) {
+                        stat.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 20);
+                    } else {
+                        stat.innerText = target + "+";
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        const heroSection = document.querySelector('.hero');
+        const statsObserver = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting && !hasAnimatedStats) {
+                animateStats();
+                hasAnimatedStats = true;
+            }
+        }, { threshold: 0.5 });
+
+        statsObserver.observe(heroSection);
+
+        // --- 5. PORTFOLIO FILTER ---
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.getAttribute('data-filter');
+                
+                portfolioItems.forEach(item => {
+                    item.style.display = 'none';
+                    item.style.opacity = '0';
+                    
+                    if(filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 50);
+                    }
+                });
+            });
+        });
+
+        // --- 6. BLOG LOGIC ---
+        const blogData = [
+            {
+                title: "The Return of Serif Fonts",
+                date: "October 15, 2023",
+                content: `
+                    <p>For years, Sans-Serif fonts ruled the digital landscape due to their readability on screens. However, 2024 is seeing a massive resurgence of Serif typography in branding.</p>
+                    <p>Brands like Vogue, Google, and even tech startups are shifting towards elegant, high-contrast Serifs to convey luxury, heritage, and authority.</p>
+                    <p>As a graphic designer, it's crucial to balance these classic fonts with modern layouts to keep the design feeling fresh rather than dated.</p>
+                `
+            },
+            {
+                title: "Mastering Print Colors",
+                date: "November 02, 2023",
+                content: `
+                    <p>One of the most common mistakes junior designers make is designing for print using RGB color spaces. This leads to dull, washed-out colors when the final product is printed.</p>
+                    <p>Understanding CMYK (Cyan, Magenta, Yellow, Key/Black) is essential. For vibrant spot colors, learning the Pantone Matching System (PMS) is a must-have skill for any serious graphic designer.</p>
+                    <p>Always proof your work on paper if possible—digital screens lie!</p>
+                `
+            },
+            {
+                title: "Minimalism in Packaging",
+                date: "December 10, 2023",
+                content: `
+                    <p>The "less is more" philosophy has taken over the packaging world. Consumers are overwhelmed by loud graphics on shelves.</p>
+                    <p>Minimalist packaging uses typography, negative space, and high-quality materials to stand out. It signals quality and environmental consciousness, which resonates with modern buyers.</p>
+                `
+            }
+        ];
+
+        const modalOverlay = document.getElementById('blogModal');
+        const modalBody = document.getElementById('modalBody');
+
+        window.openBlog = function(index) {
+            const post = blogData[index];
+            modalBody.innerHTML = `
+                <span class="modal-date"><i class="fa-regular fa-calendar"></i> ${post.date}</span>
+                <h2>${post.title}</h2>
+                <hr style="border:0; border-top:1px solid #333; margin-bottom:20px;">
+                ${post.content}
+            `;
+            modalOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.closeBlog = function() {
+            modalOverlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        };
+
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeBlog();
+        });
+
+        // --- 7. FORM SUBMISSION ---
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = 'Sending...';
+            btn.style.opacity = '0.7';
+            
+            setTimeout(() => {
+                alert('Message sent successfully! I will get back to you soon.');
+                e.target.reset();
+                btn.innerText = originalText;
+                btn.style.opacity = '1';
+            }, 1500);
+        });
+
+    </script>
+</body>
+</html>
