@@ -320,7 +320,7 @@
     .marquee-logo { font-size: 1.5rem; font-weight: 700; color: #334155; display: flex; align-items: center; gap: 10px; }
     @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-    /* --- 9. SERVICES (UPDATED) --- */
+    /* --- 9. SERVICES --- */
     .services-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -481,7 +481,7 @@
     
     .footer-col h4 { color: var(--text-main); margin-bottom: 24px; font-size: 1.1rem; }
     .footer-links li { margin-bottom: 12px; }
-    .footer-links a { color: var(--text-muted); transition: var(--transition); }
+    .footer-links a { color: var(--text-muted); transition: var(--transition); display: flex; align-items: center; gap: 10px;}
     .footer-links a:hover { color: var(--accent); padding-left: 5px; }
 
     .footer-bottom {
@@ -635,7 +635,8 @@
                         <span class="skill-tag">UI/UX</span>
                     </div>
 
-                    <a href="#" class="btn btn-primary" onclick="alert('Downloading CV...')"><i class="fa-solid fa-download"></i> Download CV</a>
+                    <!-- UPDATED: CV Download Link -->
+                    <a href="https://drive.google.com/file/d/12q5ab8Iz6GDg_a8meEmKl3AIhdW9MpZI/view?usp=sharing" target="_blank" class="btn btn-primary"><i class="fa-solid fa-download"></i> Download CV</a>
                 </div>
             </div>
         </div>
@@ -691,44 +692,37 @@
                     <p>Eye-catching Instagram posts, stories, and banner ads that drive engagement.</p>
                 </div>
 
-                <!-- NEW SERVICES ADDED HERE -->
-                
-                <!-- 1. Web Design -->
+                <!-- Web Services -->
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-laptop-code"></i></div>
                     <h3>Web Design</h3>
                     <p>Designing responsive, user-friendly website layouts that look stunning on all devices and browsers.</p>
                 </div>
 
-                <!-- 2. Web Development -->
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-code"></i></div>
                     <h3>Web Development</h3>
                     <p>Building fast, secure, and functional websites using HTML5, CSS3, JavaScript, and modern frameworks.</p>
                 </div>
 
-                <!-- 3. UI/UX Design -->
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-compass-drafting"></i></div>
                     <h3>UI/UX Design</h3>
                     <p>Crafting intuitive user interfaces and experiences through wireframing, prototyping, and user testing.</p>
                 </div>
 
-                <!-- 4. Motion Graphics -->
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-clapperboard"></i></div>
                     <h3>Motion Graphics</h3>
                     <p>Adding life to static content with smooth animations, logo reveals, and video post-production.</p>
                 </div>
 
-                <!-- 5. SEO Optimization -->
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
                     <h3>SEO Optimization</h3>
                     <p>Improving website structure and content to rank higher in search engines and reach more customers.</p>
                 </div>
 
-                <!-- 6. Email Marketing -->
                 <div class="service-card">
                     <div class="service-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
                     <h3>Email Marketing</h3>
@@ -841,6 +835,40 @@
                         <a href="#" class="read-link" onclick="openBlog(2)">Read Article <i class="fa-solid fa-arrow-right-long"></i></a>
                     </div>
                 </article>
+
+                <!-- Article 4 (NEW) -->
+                <article class="blog-card">
+                    <img src="https://picsum.photos/seed/art4/600/400" alt="Blog" class="blog-img">
+                    <div class="blog-content">
+                        <span class="blog-date">Jan 05, 2024</span>
+                        <h3 class="blog-title">Freelance Client Management</h3>
+                        <p class="blog-excerpt">Tips for setting boundaries, managing expectations, and keeping clients happy.</p>
+                        <a href="#" class="read-link" onclick="openBlog(3)">Read Article <i class="fa-solid fa-arrow-right-long"></i></a>
+                    </div>
+                </article>
+
+                <!-- Article 5 (NEW) -->
+                <article class="blog-card">
+                    <img src="https://picsum.photos/seed/art5/600/400" alt="Blog" class="blog-img">
+                    <div class="blog-content">
+                        <span class="blog-date">Feb 12, 2024</span>
+                        <h3 class="blog-title">CSS Grid vs Flexbox</h3>
+                        <p class="blog-excerpt">A deep dive into when to use CSS Grid over Flexbox for modern web layouts.</p>
+                        <a href="#" class="read-link" onclick="openBlog(4)">Read Article <i class="fa-solid fa-arrow-right-long"></i></a>
+                    </div>
+                </article>
+
+                <!-- Article 6 (NEW) -->
+                <article class="blog-card">
+                    <img src="https://picsum.photos/seed/art6/600/400" alt="Blog" class="blog-img">
+                    <div class="blog-content">
+                        <span class="blog-date">Mar 20, 2024</span>
+                        <h3 class="blog-title">Sustainable Design Practices</h3>
+                        <p class="blog-excerpt">How designers can contribute to a greener planet through digital and print choices.</p>
+                        <a href="#" class="read-link" onclick="openBlog(5)">Read Article <i class="fa-solid fa-arrow-right-long"></i></a>
+                    </div>
+                </article>
+
             </div>
         </div>
     </section>
@@ -861,14 +889,16 @@
                         <div class="contact-icon-box"><i class="fa-solid fa-envelope"></i></div>
                         <div>
                             <h4 style="color:white; margin-bottom:5px;">Email</h4>
-                            <span style="color:var(--text-muted);">hello@pixlocreation.com</span>
+                            <!-- UPDATED EMAIL -->
+                            <span style="color:var(--text-muted);">pixlocreationsl@gmail.com</span>
                         </div>
                     </div>
                     <div class="contact-item">
                         <div class="contact-icon-box"><i class="fa-solid fa-phone"></i></div>
                         <div>
                             <h4 style="color:white; margin-bottom:5px;">Phone</h4>
-                            <span style="color:var(--text-muted);">+1 (555) 000-8888</span>
+                            <!-- UPDATED PHONE -->
+                            <span style="color:var(--text-muted);">0770426083</span>
                         </div>
                     </div>
                 </div>
@@ -916,11 +946,12 @@
                 </div>
                 <div class="footer-col">
                     <h4>Connect</h4>
+                    <!-- UPDATED SOCIAL MEDIA LINKS -->
                     <ul class="footer-links">
-                        <li><a href="#">Behance</a></li>
-                        <li><a href="#">Dribbble</a></li>
-                        <li><a href="#">Instagram</a></li>
-                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#" target="_blank"><i class="fa-brands fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></li>
+                        <li><a href="#" target="_blank"><i class="fa-brands fa-behance"></i> Behance</a></li>
                     </ul>
                 </div>
             </div>
@@ -1092,6 +1123,34 @@
                 content: `
                     <p>The "less is more" philosophy has taken over the packaging world. Consumers are overwhelmed by loud graphics on shelves.</p>
                     <p>Minimalist packaging uses typography, negative space, and high-quality materials to stand out. It signals quality and environmental consciousness, which resonates with modern buyers.</p>
+                `
+            },
+            // NEW ARTICLES 4, 5, 6 ADDED HERE
+            {
+                title: "Freelance Client Management",
+                date: "January 05, 2024",
+                content: `
+                    <p>Freelancing offers freedom, but it also requires strong client management skills. Setting clear boundaries from day one is crucial.</p>
+                    <p>Always draft a contract that outlines the scope of work, revision limits, and payment schedules. This protects both you and the client.</p>
+                    <p>Communication is key. Regular updates and transparent timelines help build trust and lead to long-term working relationships.</p>
+                `
+            },
+            {
+                title: "CSS Grid vs Flexbox",
+                date: "February 12, 2024",
+                content: `
+                    <p>Both CSS Grid and Flexbox are powerful layout tools, but they serve different purposes. Flexbox is essentially one-dimensional, handling rows or columns efficiently.</p>
+                    <p>CSS Grid is two-dimensional, meaning it can handle both rows and columns simultaneously. It is perfect for complex page layouts.</p>
+                    <p>In modern web development, the best practice is often using them together: Flexbox for components and Grid for the overall page structure.</p>
+                `
+            },
+            {
+                title: "Sustainable Design Practices",
+                date: "March 20, 2024",
+                content: `
+                    <p>As designers, we have a responsibility to consider the environmental impact of our work. This ranges from optimizing website code to reduce energy consumption to choosing eco-friendly paper stock for print.</p>
+                    <p>Digital sustainability involves optimizing images, removing unused scripts, and using green hosting providers.</p>
+                    <p>In print, specifying recycled papers and vegetable-based inks can make a significant difference in the carbon footprint of a physical product.</p>
                 `
             }
         ];
